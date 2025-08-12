@@ -1,0 +1,78 @@
+### POST to /publish with correlation ID
+POST http://localhost:5000/publish
+Content-Type: application/json
+X-Correlation-Id: {{$guid}}
+X-Queue-Name: publish-queue
+
+{
+  "Message": {
+    "Name": "With Correlation ID",
+    "Num": 42
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+
+### POST to /publish without correlation ID
+POST http://localhost:5000/publish
+Content-Type: application/json
+
+{
+  "Message": {
+    "Name": "No Correlation ID",
+    "Num": 123
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+
+### POST to /send with correlation ID
+POST http://localhost:5000/send
+Content-Type: application/json
+X-Correlation-Id: {{$guid}}
+X-Queue-Name: send-queue
+
+{
+  "Message": {
+    "Name": "With Correlation ID",
+    "Num": 42
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+
+### POST to /send without correlation ID
+POST http://localhost:5000/send
+Content-Type: application/json
+
+{
+  "Message": {
+    "Name": "No Correlation ID",
+    "Num": 123
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+
+### POST to /request-reply with correlation ID
+POST http://localhost:5000/request-reply
+Content-Type: application/json
+X-Correlation-Id: {{$guid}}
+X-Queue-Name: request-reply-queue
+
+{
+  "Message": {
+    "Name": "With Correlation ID",
+    "Num": 42
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+
+### POST to /request-reply without correlation ID
+POST http://localhost:5000/request-reply
+Content-Type: application/json
+
+{
+  "Message": {
+    "Name": "No Correlation ID",
+    "Num": 123
+  },
+  "RequestedAt": "{{$datetime iso8601}}"
+}
+

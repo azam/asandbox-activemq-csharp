@@ -1,0 +1,35 @@
+services:
+  activemq:
+    image: apache/activemq-artemis:latest
+    container_name: activemq
+    ports:
+      - "8161:8161"  # Web console
+      - "${ACTIVEMQ_PORT}:61616"  # Core protocol
+      - "5672:5672"    # AMQP
+      - "1883:1883"    # MQTT
+      - "61613:61613"  # STOMP
+    env_file:
+      - "./.env"
+    environment:
+      ARTEMIS_USER: ${ACTIVEMQ_USERNAME}
+      ARTEMIS_PASSWORD: ${ACTIVEMQ_PASSWORD}
+    volumes:
+      - activemq-data:/var/lib/artemis-instance
+    restart: unless-stopped
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver-db
+    ports:
+      - "1433:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SQL_SA_PASSWORD}
+      MSSQL_PID: "Developer"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  activemq-data:
+  sqlserver-data:
